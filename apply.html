@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply - CBE Dodoma College Application Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            color: #2d3748;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a472a, #0d2818);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #ffd700;
+            border-bottom: 2px solid #ffd700;
+        }
+
+        .apply-header {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #1a472a, #2e7d32);
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .apply-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .form-section h3 {
+            color: #1a472a;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .required {
+            color: #e53e3e;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1a472a;
+            box-shadow: 0 0 0 3px rgba(26,71,42,0.1);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #1a472a, #2e7d32);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .info-box {
+            background: #e8f5e9;
+            border-left: 4px solid #ffd700;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        footer {
+            background: #0d2818;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .form-container {
+                padding: 25px;
+            }
+            .apply-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <h1>CBE-Dodoma</h1>
+                    <p>College Of Business Education</p>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="programs.html">Programs</a>
+                    <a href="apply.html" class="active">Apply</a>
+                    <a href="login.html">Login</a>
+                    <a href="register.html">Register</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="apply-header">
+        <div class="container">
+            <h2>📝 Omba Kujiunga CBE-Dodoma</h2>
+            <p>Jaza fomu hii kuanza safari yako ya kitaaluma katika CBE-DODOMA</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="form-container">
+            <form id="applicationForm" onsubmit="submitApplication(event)">
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h3>📋 Taarifa Binafsi</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Jina Kamili <span class="required">*</span></label>
+                            <input type="text" id="fullname" required placeholder="Mfano: Amazia Asheli cbe">
+                        </div>
+                        <div class="form-group">
+                            <label>Jinsia <span class="required">*</span></label>
+                            <select id="gender" required>
+                                <option value="">Chagua</option>
+                                <option>Me</option>
+                                <option>Ke</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tarehe ya Kuzaliwa <span class="required">*</span></label>
+                            <input type="date" id="dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Namba ya Simu <span class="required">*</span></label>
+                            <input type="tel" id="phone" required placeholder="+255 XXX XXX XXX">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Barua pepe <span class="required">*</span></label>
+                        <input type="email" id="email" required placeholder="jina@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Anuani ya Makazi</label>
+                        <textarea id="address" rows="2" placeholder="Mtaa, Jiji, Mkoa"></textarea>
+                    </div>
+                </div>
+
+                <!-- Academic Information -->
+                <div class="form-section">
+                    <h3>🎓 Taarifa za Kielimu</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Programu Unayotaka <span class="required">*</span></label>
+                            <select id="program" required>
+                                <option value="">Chagua Programu</option>
+                                <option>BSc Information Technology</option>
+                                <option>Bachelor of Business Administration</option>
+                                <option>Diploma in ICT</option>
+                                <option>Diploma in Business Administration</option>
+                                <option>MSc Information Systems</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Ngazi ya Elimu <span class="required">*</span></label>
+                            <select id="education_level" required>
+                                <option value="">Chagua</option>
+                                <option>Certificate (O-Level)</option>
+                                <option>Diploma</option>
+                                <option>Bachelor's Degree</option>
+                                <option>Master's Degree</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Shule/Chuo Kilichomaliza</label>
+                        <input type="text" id="institution" placeholder="Jina la shule au chuo">
+                    </div>
+                    <div class="form-group">
+                        <label>Alama/Madaraja (kama unayo)</label>
+                        <input type="text" id="grades" placeholder="Mfano: Division I, GPA 3.4, n.k">
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div class="form-section">
+                    <h3>📎 Maelezo ya Ziada</h3>
+                    <div class="form-group">
+                        <label>Kwa nini unataka kujiunga na CBE?</label>
+                        <textarea id="motivation" rows="4" placeholder="Elezea sababu zako za kuchagua CBE na programu uliyoichagua..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Uzoefu wowote wa kazi au mafanikio (kama upo)</label>
+                        <textarea id="experience" rows="3" placeholder="Taja uzoefu, mafanikio, au stadi zozote muhimu"></textarea>
+                    </div>
+                </div>
+
+                <div id="formMessage" style="margin: 20px 0; padding: 10px; border-radius: 8px; display: none;"></div>
+                
+                <button type="submit" class="btn-submit">✓ Tuma Maombi Yako</button>
+
+                <div class="info-box">
+                    <strong>ℹ️ Taarifa Muhimu:</strong><br>
+                    - Hakikisha umejaza taarifa zote zenye nyota (*)<br>
+                    - Utapokea email ya uthibitisho baada ya kutuma maombi<br>
+                    - Tume ya udahili itakujulisha matokeo ndani ya siku 14 za kazi
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 CBE-Dodoma - College Of Business Education</p>
+        <p>Admissions Office: +255 2623 21200 | admissions@cbe.ac.tz</p>
+    </footer>
+
+    <script>
+        function submitApplication(event) {
+            event.preventDefault();
+            
+            // Get form values
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const program = document.getElementById('program').value;
+            
+            // Basic validation
+            if(!fullname || !email || !program) {
+                showMessage("Tafadhali jaza taarifa zote zenye nyota (*)", "error");
+                return;
+            }
+            
+            // Save to localStorage as demo
+            const application = {
+                id: Date.now(),
+                fullname: fullname,
+                email: email,
+                program: program,
+                gender: document.getElementById('gender').value,
+                dob: document.getElementById('dob').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                education_level: document.getElementById('education_level').value,
+                institution: document.getElementById('institution').value,
+                grades: document.getElementById('grades').value,
+                motivation: document.getElementById('motivation').value,
+                date: new Date().toLocaleString(),
+                status: "Pending Review"
+            };
+            
+            // Get existing applications or create new array
+            let applications = JSON.parse(localStorage.getItem('cbe_applications') || '[]');
+            applications.push(application);
+            localStorage.setItem('cbe_applications', JSON.stringify(applications));
+            
+            showMessage("✓ Maombi yako yametumwa kwa mafanikio! Utapokea uthibitisho kwa barua pepe.", "success");
+            
+            // Reset form
+            document.getElementById('applicationForm').reset();
+            
+            // Scroll to message
+            document.getElementById('formMessage').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function showMessage(msg, type) {
+            const messageDiv = document.getElementById('formMessage');
+            messageDiv.textContent = msg;
+            messageDiv.style.display = 'block';
+            messageDiv.style.background = type === 'success' ? '#c6f6d5' : '#fed7d7';
+            messageDiv.style.color = type === 'success' ? '#22543d' : '#9b2c2c';
+            messageDiv.style.border = `1px solid ${type === 'success' ? '#9ae6b4' : '#fc8181'}`;
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

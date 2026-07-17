@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programu - CBE college of business education</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            color: #2d3748;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a472a, #0d2818);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #ffd700;
+            border-bottom: 2px solid #ffd700;
+        }
+
+        .page-title {
+            text-align: center;
+            padding: 60px 20px 30px;
+            background: linear-gradient(135deg, #1a472a, #2e7d32);
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .page-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .category {
+            margin-bottom: 50px;
+        }
+
+        .category h3 {
+            font-size: 1.8rem;
+            color: #1a472a;
+            margin-bottom: 20px;
+            border-left: 5px solid #ffd700;
+            padding-left: 15px;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #ffd700;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .program-card h4 {
+            font-size: 1.3rem;
+            color: #1a472a;
+            margin-bottom: 10px;
+        }
+
+        .program-duration {
+            color: #ff8c00;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .program-desc {
+            color: #4a5568;
+            margin-bottom: 15px;
+        }
+
+        .program-requirements {
+            font-size: 0.85rem;
+            color: #718096;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 12px;
+            margin-top: 10px;
+        }
+
+        .btn-apply {
+            display: inline-block;
+            background: #1a472a;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin-top: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-apply:hover {
+            background: #ffd700;
+            color: #1a472a;
+        }
+
+        footer {
+            background: #0d2818;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .page-title h2 {
+                font-size: 1.8rem;
+            }
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <h1>CBE-Dodoma</h1>
+                    <p>College Of Business Education</p>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="programs.html" class="active">Programs</a>
+                    <a href="apply.html">Apply</a>
+                    <a href="login.html">Login</a>
+                    <a href="register.html">Register</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-title">
+        <div class="container">
+            <h2>🎓 Programu Zetu za Kujifunza</h2>
+            <p>Chagua programu inayokufaa kulingana na malengo yako ya kitaaluma</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Bachelor Degree Programs -->
+        <div class="category">
+            <h3>🎓 Shahada ya Kwanza (Bachelor Degree)</h3>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <h4>Bachelor of Information and Technology</h4>
+                    <div class="program-duration">📅 Miaka 3 | Full Time</div>
+                    <div class="program-desc">Programu ya kisasa inayojika Accountancy,Transportation,Procument and Marketing</div>
+                    <div class="program-requirements">📌 Mahitaji: Certificate ya A-Level au Diploma ya ICT</div>
+                    <a href="apply.html" class="btn-apply">Apply Sasa →</a>
+                </div>
+
+                <div class="program-card">
+                    <h4>Bachelor of Engineering (Civil)</h4>
+                    <div class="program-duration">📅 Miaka 4 | Full Time</div>
+                    <div class="program-desc">Uhandisi wa miundo, barabara, maji, na ujenzi wa kisasa.</div>
+                    <div class="program-requirements">📌 Mahitaji: Advanced Level yenye fizikia na maths</div>
+                    <a href="apply.html" class="btn-apply">Apply Sasa →</a>
+                </div>
+
+                <div class="program-card">
+                    <h4>Bachelor of Information Technology</h4>
+                    <div class="program-duration">📅 Miaka 3 | Full Time</div>
+                    <div class="program-desc">Network administration, Business Administration,na database management.</div>
+                    <div class="program-requirements">📌 Mahitaji: A-Level au Diploma ya ICT</div>
+                    <a href="apply.html" class="btn-apply">Apply Sasa →</a>
+                </div>
+
+                <div class="program-card">
+                    <h4>Bachelor of Business Administration (BBA)</h4>
+                    <div class="program-duration">📅 Miaka 3 | Full Time / Weekend</div>
+                    <div class="program-desc">Management, accounting, marketing, entrepreneurship.</div>
+                    <div class="program-requirements">📌 Mahitaji: A-Level au Diploma ya Biashara</div>
+                    <a href="apply.html" class="btn-apply">Apply Sasa →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diploma Programs -->
+        <div class="category">
+            <h3>📜 Diploma na Certificate</h3>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <h4>Diploma in Information Technology</h4>
+                    <div class="program-duration">📅 Miaka 2 | Full Time</div>
+                    <div class="program-desc">Misingi ya IT, web development, networking, na database.</div>
+                    <a href="apply.html" class="btn-apply">Apply Sasa →</a>
+                </div>
+
+                <div class="program-card">
+                    <h4>Diploma in Business Administration</h4>
+                    <div class="program-duration">📅 Miaka 2 | Full Time / Weekend</div>
+                    <div class="program-desc">Ujasiriamali, usimamizi, na uhasibu wa kiwango cha kati.</div>
+                    <a href="apply.html" class="btn-apply">Apply Sasa →</a>
+                </div>
+
+                <div class="program-card">
+                    <h4>Certificate in Computer Applications</h4>
+                    <div class="program-duration">📅 Miezi 6 | Part Time</div>
+                    <div class="program-desc">Mafunzo ya kimsingi ya kompyuta, Microsoft Office.</div>
+                    <a href="apply.html" class="btn-apply">Apply Sasa →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Postgraduate Programs -->
+        <div class="category">
+            <h3>🎓 Postgraduate (Masters & PhD)</h3>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <h4>Information Technology</h4>
+                    <div class="program-duration">📅 Miaka 2 | Full Time / Part Time</div>
+                    <div class="program-desc">Information and Communication Tech Dev, Information Technology Project Management.</div>
+                    <a href="apply.html" class="btn-apply">Apply Sasa →</a>
+                </div>
+
+                <div class="program-card">
+                    <h4>MSc in Information Systems</h4>
+                    <div class="program-duration">📅 Miaka 2 | Full Time</div>
+                    <div class="program-desc">Data analytics, enterprise systems, na IT strategy.</div>
+                    <a href="apply.html" class="btn-apply">Apply Sasa →</a>
+                </div>
+
+                <div class="program-card">
+                    <h4>PhD in Engineering</h4>
+                    <div class="program-duration">📅 Miaka 3-5 | Research Based</div>
+                    <div class="program-desc">Utafiti wa kina katika maeneo mbalimbali ya uhandisi.</div>
+                    <a href="apply.html" class="btn-apply">Apply Sasa →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Box -->
+        <div style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-radius: 15px; padding: 30px; margin-top: 30px; text-align: center;">
+            <h3 style="color: #1a472a; margin-bottom: 15px;">❓ Unahitaji Mwongozo?</h3>
+            <p style="margin-bottom: 15px;">Wasiliana nasi kwa msaada wa kuchagua programu inayokufaa zaidi.</p>
+            <a href="apply.html" style="background: #1a472a; color: white; padding: 12px 30px; text-decoration: none; border-radius: 30px; display: inline-block;">Wasiliana Nasi</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 CBE-Dodoma - college of business education</p>
+        <p>📍 Dodoma, Tanzania | ☎️ +255 734 330 104 | ✉️ programs@cbe.ac.tz</p>
+    </footer>
+</body>
+</html>

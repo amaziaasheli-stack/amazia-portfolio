@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CBE Dodoma Application Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a472a, #0d2818);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: rgba(0,0,0,0.3);
+            padding: 1rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .logo p {
+            color: #ffd700;
+            font-size: 0.85rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #ffd700;
+        }
+
+        .login-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .login-card h2 {
+            color: #1a472a;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #1a472a;
+        }
+
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(135deg, #1a472a, #2e7d32);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .register-link a {
+            color: #1a472a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .demo-info {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 25px;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .error-message {
+            background: #fed7d7;
+            color: #9b2c2c;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        footer {
+            background: rgba(0,0,0,0.5);
+            text-align: center;
+            padding: 20px;
+            color: white;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            .login-card {
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <h1>CBE-Dodoma</h1>
+                    <p>College Of Business Education</p>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="programs.html">Programs</a>
+                    <a href="apply.html">Apply</a>
+                    <a href="login.html" class="active">Login</a>
+                    <a href="register.html">Register</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="login-container">
+        <div class="login-card">
+            <h2>🔐 Welcome Back</h2>
+            <p class="login-subtitle">Ingia kwenye akaunti yako</p>
+            
+            <div id="errorMessage" class="error-message"></div>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Barua pepe</label>
+                    <input type="email" id="email" required placeholder="amazia@cbe.ac.tz">
+                </div>
+                <div class="form-group">
+                    <label>Nenosiri</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-login">Ingia</button>
+            </form>
+            
+            <div class="register-link">
+                <p>Huna akaunti? <a href="register.html">Jisajili Sasa</a></p>
+            </div>
+            
+            <div class="demo-info">
+                <strong>📌 Taarifa za Demo:</strong><br>
+                Email: student@cbe.ac.tz | Nenosiri: 1234<br>
+                Email: admin@cbe.ac.tz | Nenosiri: admin123
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 CBE-Dodoma - College Of Business Education</p>
+    </footer>
+
+    <script>
+        // Initialize demo users if not exists
+        if(!localStorage.getItem('cbe_users')) {
+            const demoUsers = [
+                { id: 1, fullname: "Student Demo", email: "student@cbe.ac.tz", password: "1234", role: "student" },
+                { id: 2, fullname: "Admin CBE", email: "admin@cbe.ac.tz", password: "admin123", role: "admin" }
+            ];
+            localStorage.setItem('cbe_users', JSON.stringify(demoUsers));
+        }
+        
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            const users = JSON.parse(localStorage.getItem('cbe_users'));
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if(user) {
+                // Save session
+                localStorage.setItem('cbe_session', JSON.stringify({
+                    id: user.id,
+                    name: user.fullname,
+                    email: user.email,
+                    role: user.role
+                }));
+                
+                alert(`Karibu ${user.fullname}! Unaingia kwenye mfumo...`);
+                window.location.href = "dashboard.html";
+            } else {
+                const errorDiv = document.getElementById('errorMessage');
+                errorDiv.textContent = "Barua pepe au nenosiri si sahihi. Tafadhali jaribu tena.";
+                errorDiv.style.display = "block";
+                
+                setTimeout(() => {
+                    errorDiv.style.display = "none";
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
